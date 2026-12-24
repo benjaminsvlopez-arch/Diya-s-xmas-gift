@@ -76,12 +76,20 @@ body{gap:6px}
 #fans{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
 #venue #fans svg{height:12vh;width:13%;margin:0 -1.5%;animation:cheer .45s ease-in-out infinite alternate}
 @keyframes cheer{to{translate:0 -10px;rotate:5deg}}
+#crowd{bottom:21vh;height:22vh}
+#crowd i{box-shadow:0 30px 0 #08020d,0 60px 0 #08020d}
+.tier{position:absolute;left:0;width:100%;height:0;border-bottom:4px solid #ff8cc655}
+.tier i{position:absolute;bottom:0;background:#12051c;border-radius:50% 50% 0 0}
+.tier i::after{content:"";position:absolute;bottom:105%;right:0;width:2px;height:3px;background:#fff;box-shadow:0 0 6px 2px #fff9;animation:twinkle 1.1s ease-in-out infinite alternate;animation-delay:inherit}
+@keyframes twinkle{to{opacity:.2;translate:-5px 1px}}
+#crowd{opacity:.75}
+#gig{z-index:1;background:linear-gradient(#170620,#3d1247);border-radius:16px 16px 0 0;box-shadow:0 0 0 2px #ff8cc655,0 12px 24px -8px #ff5fae}
 </style>
 </head>
 <body>
 <div id="concert"><div id="crowd"></div></div>
 <h1>Angel Baby Cam</h1>
-<div id="gig"><div id="sign">BRUNO MARS</div><svg viewBox="0 45 135 170" role="img" aria-label="Singer performing"><g id="singer"><ellipse cx="68" cy="196" rx="62" ry="12" fill="#2a0a2e" opacity=".8"/>
+<div id="gig"><div id="sign">THE ROMANTIC</div><svg viewBox="0 45 135 170" role="img" aria-label="Singer performing"><g id="singer"><ellipse cx="68" cy="196" rx="62" ry="12" fill="#2a0a2e" opacity=".8"/>
 <path stroke="#1b1030" stroke-width="10" d="M60 150l-10 45M76 150l12 45"/><path fill="#139c9c" d="M48 98h40l-6 56H54z"/><circle cx="68" cy="76" r="22" fill="#d9a074"/>
 <path fill="#6b4a2b" d="M45 74q2-32 26-28t21 28q-22-18-47 0z"/><path fill="none" stroke="#d9a074" stroke-width="9" stroke-linecap="round" d="M50 108l-24-26M86 108l10 4-16-18"/>
 <ellipse cx="72" cy="90" rx="6" ry="8" fill="#222"/><text x="104" y="70" font-size="24" fill="#fff">♪</text></g></svg></div>
@@ -183,6 +191,12 @@ $('fans').innerHTML=Array.from({length:10},(_,i)=>{
   return `<svg viewBox="0 0 60 100" style="animation-delay:${-i*.17}s;margin-bottom:${i%2?14:0}px"><path stroke="${skin}" stroke-width="6" stroke-linecap="round" d="M16 62L6 ${i%3?22:34}M44 62L54 ${i%3?36:22}"/><path fill="${top}" d="M12 100V70q18-22 36 0v30z"/><circle cx="30" cy="40" r="16" fill="${skin}"/><path fill="${hair}" d="M13 ${i%2?58:42}Q8 18 30 20t17 ${i%2?38:22}l-5-20q-14-10-24 0z"/><path fill="#5a1020" d="M24 45q6 9 12 0z"/></svg>`;
 }).join('');
 beat.play().catch(()=>{});
+// stadium levels: each one higher up is further away, so smaller and fainter
+[[45,15,30,.6],[59,11,40,.48],[72,8,52,.37],[84,6,64,.27]].forEach(([up,size,count,fade])=>{
+  const row=document.createElement('div');row.className='tier';row.style.bottom=up+'vh';row.style.opacity=fade;
+  for(let i=0;i<count;i++){const p=document.createElement('i');p.style.left=(i+Math.random()*.6)/count*100+'%';p.style.width=size+'px';p.style.height=size*1.4+'px';p.style.animationDelay=-Math.random()*2+'s';row.append(p)}
+  $('concert').append(row);
+});
 </script>
 </body>
 </html>
