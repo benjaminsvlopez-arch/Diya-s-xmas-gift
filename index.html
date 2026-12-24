@@ -10,6 +10,21 @@
 :root{--navy:#101a2b;--navy2:#19283d;--gold:#d8bd83;--cream:#f7f0e4;--muted:#c8c3ba}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--navy);color:var(--cream)}
 body{font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.scene:after{content:"";position:absolute;inset:18px;border:1px solid #d8bd8330;pointer-events:none;z-index:0}
+.content{z-index:1}
+.eyebrow{font-size:9px;letter-spacing:.48em;color:#d9c69d;margin-bottom:25px}
+h1{font-size:clamp(58px,10vw,100px);letter-spacing:-.035em;line-height:.88;margin-bottom:18px}
+h1 em{font-style:italic;color:#e4d1a8}
+.subtitle{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.02em;color:#d0c7b7}
+.gift-stage{height:360px;margin:2px auto 0}
+.gift{transform:scale(1.05);filter:drop-shadow(0 30px 35px #0009)}
+.gift:hover{transform:scale(1.08) translateY(-5px) rotateY(-4deg)}
+.button{min-width:150px;padding:15px 34px;border-color:#c7ad79;color:#ead9b4;background:#ffffff04;font-size:9px;letter-spacing:.34em}
+.button:hover{background:#c7ad79;color:#111a28}
+.tag{font-size:14px;background:#eee4d1;color:#24334a;padding:8px 13px}
+.video-wrap{border:1px solid #c7ad7966;box-shadow:0 30px 100px #0009}
+.video-note{font-size:25px;color:#e4d1a8}
+
 .scene{min-height:100svh;position:relative;display:grid;place-items:center;padding:34px 18px;isolation:isolate;overflow:hidden}
 .scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#263650 0%,#152238 42%,#0b1422 100%);z-index:-3}
 .glow{position:absolute;width:65vw;height:65vw;max-width:720px;max-height:720px;border-radius:50%;background:#d8bd8310;filter:blur(50px);z-index:-2}
@@ -49,7 +64,14 @@ h1 em{font-weight:400;color:var(--gold)}
 video{width:100%;height:auto;max-height:75vh;background:#05080d}
 .video-note{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-top:24px}
 .footer{margin-top:36px;color:#8290a1;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-@media(max-width:520px){.gift-stage{height:290px}.gift{transform:scale(.88)}.gift:hover{transform:scale(.88)}.subtitle{max-width:300px;margin:auto}.video-wrap{margin-top:20px}}
+@media(max-width:520px){.scene:after{inset:10px}.gift-stage{height:300px}.gift{transform:scale(.94)}.gift:hover{transform:scale(.94)}.subtitle{max-width:300px;margin:auto}.video-wrap{margin-top:20px}}
+#reveal{position:fixed;inset:0;width:100vw;height:100svh;min-height:0;padding:0;background:#000;z-index:20;display:grid;place-items:center}
+#reveal:before,#reveal:after{display:none}
+#reveal .content{width:100%;height:100%;max-width:none;display:grid;place-items:center}
+#reveal .reveal{width:100%;height:100%;display:grid;grid-template-rows:1fr;place-items:center}
+#reveal .eyebrow,#reveal h1,#reveal .video-note{display:none}
+#reveal .video-wrap{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border:0;background:#000;box-shadow:none}
+#reveal video{display:block;width:100%;height:100%;max-height:none;object-fit:contain;background:#000}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -57,9 +79,8 @@ video{width:100%;height:auto;max-height:75vh;background:#05080d}
 <main class="scene">
   <div class="glow"></div><div class="snow" id="snow"></div>
   <section class="content" id="intro">
-    <div class="eyebrow">A little something, just for you</div>
-    <h1>Merry Christmas,<br><em>Diya.</em></h1>
-    <p class="subtitle">There’s something special waiting for you.<br>Take your time… this one’s worth unwrapping.</p>
+    <h1>For <em>Diya</em></h1>
+    <p class="subtitle">With love, always.</p>
     <div class="gift-stage">
       <div class="gift" id="gift" role="button" tabindex="0" aria-label="Unwrap your Christmas present">
         <div class="box-body"><div class="ribbon-front"></div></div>
@@ -68,22 +89,19 @@ video{width:100%;height:auto;max-height:75vh;background:#05080d}
         <div class="tag">For Diya ♡</div>
       </div>
     </div>
-    <button class="button" id="unwrap">Unwrap your present</button>
-    <div class="hint">A Christmas surprise awaits</div>
+    <button class="button" id="unwrap">Unwrap</button>
   </section>
   <section class="content hidden" id="reveal">
     <div class="reveal">
-      <div class="eyebrow">With all my love</div>
-      <h1>Surprise, <em>Diya.</em></h1>
-      <p class="subtitle">Press play, turn it up, and enjoy your Christmas surprise.</p>
+      <div class="eyebrow">A Christmas surprise</div>
+      <h1><em>Just for you.</em></h1>
       <div class="video-wrap">
         <video id="giftVideo" controls playsinline preload="auto">
-          <source src="video/Diya-Turn-It-Up-4K.mp4" type="video/mp4">
+          <source src="video/video.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
       </div>
-      <div class="video-note">Merry Christmas ❤️</div>
-      <div class="footer">Made with love, just for you</div>
+      <div class="video-note">Merry Christmas, my love. <span aria-hidden="true">♡</span></div>
     </div>
   </section>
 </main>
