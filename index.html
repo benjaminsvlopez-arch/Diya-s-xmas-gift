@@ -84,17 +84,19 @@ body{gap:6px}
 @keyframes twinkle{to{opacity:.2;translate:-5px 1px}}
 #crowd{opacity:.75}
 #gig{z-index:1;background:linear-gradient(#170620,#3d1247);border-radius:16px 16px 0 0;box-shadow:0 0 0 2px #ff8cc655,0 12px 24px -8px #ff5fae}
+#hint{display:none}
+#shout{max-width:60vw}
 </style>
 </head>
 <body>
 <div id="concert"><div id="crowd"></div></div>
 <h1>Angel Baby Cam</h1>
-<div id="gig"><div id="sign">THE ROMANTIC</div><svg viewBox="0 45 135 170" role="img" aria-label="Singer performing"><g id="singer"><ellipse cx="68" cy="196" rx="62" ry="12" fill="#2a0a2e" opacity=".8"/>
+<div id="gig"><div id="sign">BRUNO MARS: THE ROMANTIC</div><svg viewBox="0 45 135 170" role="img" aria-label="Singer performing"><g id="singer"><ellipse cx="68" cy="196" rx="62" ry="12" fill="#2a0a2e" opacity=".8"/>
 <path stroke="#1b1030" stroke-width="10" d="M60 150l-10 45M76 150l12 45"/><path fill="#139c9c" d="M48 98h40l-6 56H54z"/><circle cx="68" cy="76" r="22" fill="#d9a074"/>
 <path fill="#6b4a2b" d="M45 74q2-32 26-28t21 28q-22-18-47 0z"/><path fill="none" stroke="#d9a074" stroke-width="9" stroke-linecap="round" d="M50 108l-24-26M86 108l10 4-16-18"/>
 <ellipse cx="72" cy="90" rx="6" ry="8" fill="#222"/><text x="104" y="70" font-size="24" fill="#fff">♪</text></g></svg></div>
 <div id="screen" class="idle">
-<span id="live">Angel Baby</span>
+<span id="live">Angel Baby Cam</span>
 <svg viewBox="0 0 400 500" role="img" aria-label="Cartoon Diya with angel wings">
 <g id="doll">
  <path fill="#fff" stroke="#f3b6d4" stroke-width="3" d="M180 260C120 170 40 170 45 230c-25 10-10 45 20 45-20 20 5 45 35 35-5 25 40 30 80-20zM220 260c60-90 140-90 135-30 25 10 10 45-20 45 20 20-5 45-35 35 5 25-40 30-80-20z"/>
@@ -118,7 +120,7 @@ body{gap:6px}
 </div>
 <div id="venue">
 <div id="fans"></div>
-<div id="me"><span id="shout">GO DIYA!</span><svg viewBox="0 305 120 190" role="img" aria-label="You cheering"><g id="hype"><path fill="#1f6b45" d="M22 430q4-52 36-52t36 52v70H22z"/><circle cx="58" cy="350" r="28" fill="#c58a62"/>
+<div id="me"><span id="shout">Drag to dance, Diya!</span><svg viewBox="0 305 120 190" role="img" aria-label="You cheering"><g id="hype"><path fill="#1f6b45" d="M22 430q4-52 36-52t36 52v70H22z"/><circle cx="58" cy="350" r="28" fill="#c58a62"/>
  <path fill="#1c0f0a" d="M30 346q0-34 30-32t27 32q-25-18-57 0z"/><path fill="#7a1f2b" d="M45 360q13 18 26 0z"/>
  <path fill="none" stroke="#c58a62" stroke-width="12" stroke-linecap="round" d="M32 400L14 340M84 400l24-55"/></g>
 </svg></div>
@@ -156,7 +158,7 @@ function pose(x,y){ // x and y run from -1 to 1
 function fill(n){
   if(done)return;
   energy=Math.min(100,energy+n);
-  $('shout').textContent=['GO DIYA!','OKAY, DIVA!','THAT’S MY GIRL!','ANGEL BABY!','TAP FOR YOUR GIFT!'][Math.floor(energy/25)];$('fill').style.width=energy+'%';
+  $('shout').textContent=['Drag to dance, Diya!','Flick up to jump!','Tap her for a kiss!','Keep going, diva!','Tap for your gift!'][Math.floor(energy/25)];$('fill').style.width=energy+'%';
   $('hint').textContent=energy>=100?'Tap Diya to open your present!':energy>60?'The crowd is loving you!':'Sway, flick up to jump, tap for a kiss';
 }
 screenEl.onpointerdown=e=>{
